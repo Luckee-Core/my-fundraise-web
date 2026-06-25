@@ -24,6 +24,11 @@ ADRs keep implementation consistent by documenting:
 8. [008 – Detail page routing](./008-detail-page-routing.md) — `{entity}-detail-page`, no `[id]` routes.
 10. [010 – Public content reads from Express](./010-public-blog-express-fetch.md) — Server Component reads + Redux list hydration.
 
+### Product (019–020)
+
+19. [019 – App shell and flat sidebar](./019-app-shell-flat-sidebar.md) — `AppLayout`, Investors / Graphics / Pitch Decks nav.
+20. [020 – Graphics TSX preview](./020-graphics-tsx-preview.md) — iframe compile pipeline + PNG export.
+
 ## How to use
 
 1. Open the ADR most relevant to your feature.

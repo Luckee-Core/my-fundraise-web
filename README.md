@@ -1,33 +1,36 @@
-# Next.js Template
+# my-fundraise-web
 
-Bare Next.js app with **src/app**, **src/store**, and **src/utils**. Redux and Tailwind are wired; no entity/dashboard/API code.
+Fundraise CRM dashboard: **Investors**, **Graphics** (TSX studio + PNG export), and **Pitch Decks** (slide studio).
 
 ## Run
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) — redirects to `/investors`.
 
-## Architecture & agent rules
+## Environment
+
+| Variable | Purpose |
+|----------|---------|
+| `NEXT_PUBLIC_API_URL` | my-fundraise-express-server base URL (default `http://localhost:3009`) |
+| `NEXT_PUBLIC_DEV_USER_ID` | Dev user id for AI extract / pitch deck slide studio |
+
+## Routes
+
+| Path | Feature |
+|------|---------|
+| `/investors` | Investor list |
+| `/investor-detail-page` | Investor detail (static route; id in Redux `currentInvestor`) |
+| `/graphics` | Graphics list |
+| `/graphics-studio` | TSX editor + live preview |
+| `/pitch-decks` | Pitch deck studio |
+
+## Architecture
 
 Follow **`.cursor/rules/AGENTS.md`** and **`.cursor/architecture/`**.
 
-| Rule | Summary |
-|------|---------|
-| Redux | **Zero selector functions** — `useAppSelector((s) => s.slice)` only; derive with `useMemo` |
-| Routes | **No `[id]`** — use static `/entity-detail-page` + `current*` in Redux |
-| Utils | **Generic** helpers (`date/`, `string/`) — not table-specific formatters |
-
-## Layout
-
-- **src/app** — routes and layout
-- **src/store** — Redux (store, reducer, one minimal slice)
-- **src/utils** — shared utilities
-- **src/components** — shared UI (e.g. ReduxProvider)
-
-## As GitHub template
-
-Repo → Settings → General → check **Template repository**. Then use as `GITHUB_TEMPLATE_WEB` when creating new web repos from the panel.
+Pair with **my-fundraise-express-server** — apply `docs/sql/` migrations in Supabase before using CRUD.
