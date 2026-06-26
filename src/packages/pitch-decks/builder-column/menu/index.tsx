@@ -3,7 +3,6 @@
 import { CreateNewVersionMenuItem } from './create-new-version-menu-item';
 import { CreatePitchDeckMenuItem } from './create-pitch-deck-menu-item';
 import { OpenAiPromptsSlideCoachMenuItem } from './open-ai-prompts-slide-coach-menu-item';
-import { OpenYoutubeVideosMenuItem } from './open-youtube-videos-menu-item';
 
 /**
  * Overflow menu for Pitch Deck Studio: navigation and deck actions.
@@ -11,7 +10,6 @@ import { OpenYoutubeVideosMenuItem } from './open-youtube-videos-menu-item';
 export const PitchDeckBuilderOverflowMenu = () => {
   return (
     <div className={styles.menu} role="menu">
-      <OpenYoutubeVideosMenuItem />
       <OpenAiPromptsSlideCoachMenuItem />
       <CreatePitchDeckMenuItem />
       <CreateNewVersionMenuItem />

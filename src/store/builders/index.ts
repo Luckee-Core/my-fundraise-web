@@ -5,4 +5,5 @@ export { InvestorBuilderActions } from "./investorBuilder";
 export { GraphicsBuilderActions } from "./graphicsBuilder";
 export { default as pitchDeckBuilder } from "./pitchDeckBuilder";
 export { PitchDeckBuilderActions } from "./pitchDeckBuilder";
-export { MAX_SELECTED_TRANSCRIPT_DATA_POINTS_FOR_SLIDE_COACH } from "../dumps/pitchDeckSlideCoachTranscriptDataPointJunctions";
+export { default as businessContextBuilder } from "./businessContextBuilder";
+export { BusinessContextBuilderActions } from "./businessContextBuilder";

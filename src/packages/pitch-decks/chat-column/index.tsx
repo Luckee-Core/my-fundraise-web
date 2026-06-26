@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PITCH_DECK_SLIDE_STUDIO_KEYS, type PitchDeckSlideStudioKey } from '@/model/pitch-deck';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { PitchDeckBuilderActions } from '@/store/builders';
@@ -26,21 +26,14 @@ export const PitchDeckSlideStudioChatColumn = () => {
   const deckId = useAppSelector((s) => s.currentPitchDeck?.id ?? '');
   const slideKey = useAppSelector((s) => s.pitchDeckBuilder.activeStudioSlideKey);
   const ledgerKey = deckId ? makePitchDeckSlideStudioLedgerKey(deckId, slideKey) : '';
-  const turns = useAppSelector((s) =>
-    ledgerKey ? s.pitchDeckSlideStudio.turnsByLedgerKey[ledgerKey] ?? [] : [],
+  const turnsByLedgerKey = useAppSelector((s) => s.pitchDeckSlideStudio.turnsByLedgerKey);
+  const turns = useMemo(
+    () => (ledgerKey ? turnsByLedgerKey[ledgerKey] ?? [] : []),
+    [ledgerKey, turnsByLedgerKey],
   );
   const isPosting = useAppSelector((s) => s.pitchDeckSlideStudio.isPostingMessage);
   const isLoadingLedger = useAppSelector((s) => s.pitchDeckSlideStudio.isLoadingLedger);
   const chatError = useAppSelector((s) => s.pitchDeckSlideStudio.chatPostError);
-  const selectedClipCount = useAppSelector((s) => {
-    const id = s.currentPitchDeck?.id ?? '';
-    if (!id) return 0;
-    let n = 0;
-    for (const row of Object.values(s.pitchDeckSlideCoachTranscriptDataPointJunctions)) {
-      if (row.pitchDeckId === id) n += 1;
-    }
-    return n;
-  });
 
   const [draft, setDraft] = useState('');
 
@@ -119,12 +112,6 @@ export const PitchDeckSlideStudioChatColumn = () => {
         ))}
       </div>
       <div className={styles.composer}>
-        {selectedClipCount > 0 ? (
-          <p className={styles.attachHint}>
-            {selectedClipCount} YouTube clip{selectedClipCount === 1 ? '' : 's'} attached from the builder
-            panel (sent with your next message only).
-          </p>
-        ) : null}
         <textarea
           className={styles.composerInput}
           rows={3}
@@ -201,9 +188,6 @@ const styles = {
   bubbleText: `mt-1 whitespace-pre-wrap text-sm text-gray-800`,
   composer: `
     shrink-0 border-t border-gray-100 bg-white px-3 py-3
-  `,
-  attachHint: `
-    mb-2 rounded-md border border-blue-100 bg-blue-50/50 px-2 py-1.5 text-[11px] text-blue-900
   `,
   composerInput: `
     w-full resize-none rounded-md border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900

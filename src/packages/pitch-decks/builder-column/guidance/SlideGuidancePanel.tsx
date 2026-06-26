@@ -8,11 +8,7 @@ type SlideGuidancePanelProps = {
   slideKey: PitchDeckSlideKey;
 };
 
-const getSourceEmoji = (sourceType: string): string => {
-  if (sourceType === 'transcript_data_point') return '📝';
-  if (sourceType === 'pitch_deck_feedback') return '🎯';
-  return '📊';
-};
+const getSourceEmoji = (): string => '📊';
 
 type HardcodedGuidance = {
   evidence: PitchDeckGuidanceEvidence[];
@@ -23,7 +19,7 @@ type HardcodedGuidance = {
 const DEFAULT_GUIDANCE: HardcodedGuidance = {
   evidence: [
     {
-      sourceType: 'transcript_data_point',
+      sourceType: 'business_fact',
       sourceId: 'cover-sequoia-teardown',
       content:
         'The best cover slides feel like a billboard - one image, one line, instant clarity.',
@@ -31,12 +27,11 @@ const DEFAULT_GUIDANCE: HardcodedGuidance = {
       sourceContext: 'Sequoia Deck Teardown',
     },
     {
-      sourceType: 'pitch_deck_feedback',
+      sourceType: 'business_fact',
       sourceId: 'cover-investor-panel',
       content: 'Founders over-explain on slide 1. Let the tagline do the work.',
       tags: ['messaging'],
       sourceContext: 'Angel Investor Panel',
-      feedbackType: 'messaging',
     },
   ],
   guidance:
@@ -79,7 +74,7 @@ export const SlideGuidancePanel = (props: SlideGuidancePanelProps) => {
           {hardcoded.evidence.slice(0, 6).map((evidence, index) => (
             <div key={`${evidence.sourceId}-${index}`} className={styles.evidenceCard}>
               <div className={styles.evidenceHeader}>
-                <span>{getSourceEmoji(evidence.sourceType)}</span>
+                <span>{getSourceEmoji()}</span>
                 <p className={styles.evidenceSource}>{evidence.sourceContext ?? evidence.sourceType}</p>
               </div>
               <p className={styles.evidenceText}>{evidence.content}</p>

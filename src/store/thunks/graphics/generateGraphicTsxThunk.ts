@@ -1,6 +1,7 @@
 import { generateGraphicTsx } from '@/api/graphics';
 import { API_BASE_URL } from '@/config/api';
 import type { AppThunk } from '@/store/types';
+import { getWorkspaceUserId } from '@/utils/auth';
 import { fetchGraphicsThunk } from './fetchGraphicsThunk';
 
 export type GenerateGraphicTsxThunkInput = {
@@ -23,6 +24,7 @@ export const generateGraphicTsxThunk =
       API_BASE_URL,
       graphicId,
       input.creativeBrief?.trim() || undefined,
+      getWorkspaceUserId(),
     );
 
     if (result.httpStatus === 400) {

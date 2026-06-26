@@ -1,1 +1,0 @@
-export { getAllYoutubeTranscriptsThunk } from './getAllYoutubeTranscriptsThunk';

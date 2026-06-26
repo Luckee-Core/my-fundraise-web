@@ -14,22 +14,14 @@ export const postPitchDeckSlideStudioMessage = async (
   pitchDeckId: string,
   slideKey: PitchDeckSlideStudioKey,
   content: string,
-  transcriptDataPointIds?: string[],
 ): Promise<PostPitchDeckSlideStudioMessageResult> => {
   try {
-    const body: { userId: string; content: string; transcriptDataPointIds?: string[] } = {
-      userId,
-      content,
-    };
-    if (transcriptDataPointIds && transcriptDataPointIds.length > 0) {
-      body.transcriptDataPointIds = transcriptDataPointIds;
-    }
     const response = await fetch(
       `${API_CONFIG.SERVER_URL}/api/pitch-deck-slide-studio/decks/${encodeURIComponent(pitchDeckId)}/slides/${encodeURIComponent(slideKey)}/messages`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
+        body: JSON.stringify({ userId, content }),
       },
     );
     const data = (await response.json()) as {

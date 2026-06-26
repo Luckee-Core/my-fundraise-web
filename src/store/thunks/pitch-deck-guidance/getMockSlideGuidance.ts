@@ -32,7 +32,7 @@ const bySlide: Record<PitchDeckSlideKey, { guidance: string; blocks: string[] }>
       'Describe the solution as a workflow, not just a product category. Pair each key feature with its direct problem inversion.',
     blocks: [
       'Luckee converts fragmented business context into prioritized weekly execution plans.',
-      'The assistant continuously uses business facts + transcript insights to keep guidance specific.',
+      'The assistant continuously uses business facts to keep guidance specific.',
       'Founders get a single workflow for strategy, planning, and accountability.',
     ],
   },
@@ -121,7 +121,7 @@ const bySlide: Record<PitchDeckSlideKey, { guidance: string; blocks: string[] }>
 
 const getEvidence = (): PitchDeckGuidanceEvidence[] => [
   {
-    sourceType: 'transcript_data_point',
+    sourceType: 'business_fact',
     sourceId: createId(),
     content: 'Investors respond better to concrete outcomes than broad product claims.',
     tags: ['messaging', 'investor-psychology'],
@@ -129,12 +129,10 @@ const getEvidence = (): PitchDeckGuidanceEvidence[] => [
     confidenceScore: 0.88,
   },
   {
-    sourceType: 'pitch_deck_feedback',
+    sourceType: 'business_fact',
     sourceId: createId(),
     content: 'Problem statement lacks measurable severity and target persona specificity.',
     tags: ['problem_statement', 'clarity'],
-    feedbackType: 'problem_statement',
-    severity: 'major',
     sourceContext: 'The slide says the problem is big, but does not quantify impact.',
     confidenceScore: 0.84,
   },

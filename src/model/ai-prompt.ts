@@ -9,16 +9,7 @@ export type AiPrompt = {
   updatedAt: string;
 };
 
-/** `content` shape when `type === knowledge_transcript_chat`. */
-export type KnowledgeTranscriptChatPromptContent = {
-  personaInstructions?: string;
-  taskInstructions?: string;
-  responseConstraints?: string;
-  tenantDisplayName?: string;
-};
-
 export const AI_PROMPT_TYPES = {
-  KNOWLEDGE_TRANSCRIPT_CHAT: 'knowledge_transcript_chat',
   CUSTOMER_STUDIO_STRATEGY: 'customer_studio_strategy',
   CUSTOMER_STUDIO_TICKET: 'customer_studio_ticket',
   CUSTOMER_STUDIO_TIME: 'customer_studio_time',
@@ -57,7 +48,6 @@ export const isStudioSystemPromptAiPromptType = (type: string): boolean =>
   (STUDIO_SYSTEM_PROMPT_AI_PROMPT_TYPES as readonly string[]).includes(type);
 
 export const AI_PROMPT_TYPE_LABELS: Record<string, string> = {
-  [AI_PROMPT_TYPES.KNOWLEDGE_TRANSCRIPT_CHAT]: 'Knowledge transcript chat',
   [AI_PROMPT_TYPES.CUSTOMER_STUDIO_STRATEGY]: 'Customer studio — Strategy',
   [AI_PROMPT_TYPES.CUSTOMER_STUDIO_TICKET]: 'Customer studio — Tickets',
   [AI_PROMPT_TYPES.CUSTOMER_STUDIO_TIME]: 'Customer studio — Time',

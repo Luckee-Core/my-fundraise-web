@@ -10,10 +10,7 @@ import {
   syncCurrentPitchDeckSlidesThunk,
 } from '@/store/thunks';
 import { PitchDeckBuilderActions } from '@/store/builders';
-import {
-  PitchDeckSlideCoachTranscriptDataPointJunctionsActions,
-  PitchDeckSlideStudioActions,
-} from '@/store/dumps';
+import { PitchDeckSlideStudioActions } from '@/store/dumps';
 import { PITCH_DECKS_PATH } from '@/config/routes';
 import { useRegisterBreadcrumbTrail } from '@/utils/navigation';
 
@@ -48,7 +45,6 @@ export const PitchDecksPage = () => {
     if (!currentPitchDeck?.id) return;
     dispatch(PitchDeckBuilderActions.setActiveStudioSlideKey('cover'));
     dispatch(PitchDeckSlideStudioActions.reset());
-    dispatch(PitchDeckSlideCoachTranscriptDataPointJunctionsActions.clearAll());
   }, [currentPitchDeck?.id, dispatch]);
 
   useEffect(() => {

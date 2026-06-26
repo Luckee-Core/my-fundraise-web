@@ -5,7 +5,6 @@ import { CreatePitchDeckModal } from './CreatePitchDeckModal';
 import { PitchDeckSlideStudioBuilderShell } from './slide-shell';
 import { PitchDeckStudioBuilderColumnHeader } from './header';
 import { PITCH_DECK_STUDIO_SECTIONS } from './studio-sections';
-import { PitchDeckTranscriptContextPanel } from './transcript-context-panel';
 import { PitchDeckIntroSlideGraphicsPanel } from './intro-slide-graphics-panel';
 
 /**
@@ -19,7 +18,6 @@ export const PitchDeckStudioBuilderColumn = () => {
       <div className={styles.column}>
         <PitchDeckStudioBuilderColumnHeader />
         <div className={styles.scroll}>
-          <PitchDeckTranscriptContextPanel />
           <PitchDeckIntroSlideGraphicsPanel />
           {currentPitchDeck ? (
             <div className={styles.shellGrow}>

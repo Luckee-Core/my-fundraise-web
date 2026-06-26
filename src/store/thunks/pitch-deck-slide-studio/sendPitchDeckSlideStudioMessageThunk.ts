@@ -2,7 +2,6 @@ import { postPitchDeckSlideStudioMessage } from '@/api/pitch-deck-slide-studio';
 import type { PitchDeckSlideStudioKey } from '@/model/pitch-deck';
 import { makePitchDeckSlideStudioLedgerKey } from '@/utils/pitch-deck/make-pitch-deck-slide-studio-ledger-key';
 import type { AppThunk } from '@/store';
-import { MAX_SELECTED_TRANSCRIPT_DATA_POINTS_FOR_SLIDE_COACH } from '@/store/dumps/pitchDeckSlideCoachTranscriptDataPointJunctions';
 import { PitchDeckSlideStudioActions } from '../../dumps/pitchDeckSlideStudio';
 import { getWorkspaceUserId } from '@/utils/auth';
 
@@ -16,7 +15,7 @@ export const sendPitchDeckSlideStudioMessageThunk = (
   slideKey: PitchDeckSlideStudioKey,
   content: string,
 ): AppThunk<Status> => {
-  return async (dispatch, getState): Status => {
+  return async (dispatch): Status => {
     const userId = getWorkspaceUserId();
     if (!pitchDeckId || !slideKey || !content.trim()) {
       dispatch(
@@ -33,13 +32,6 @@ export const sendPitchDeckSlideStudioMessageThunk = (
       return 400;
     }
     const ledgerKey = makePitchDeckSlideStudioLedgerKey(pitchDeckId, slideKey);
-    const junctionRows = Object.values(getState().pitchDeckSlideCoachTranscriptDataPointJunctions)
-      .filter((j) => j.pitchDeckId === pitchDeckId)
-      .sort((a, b) => a.position - b.position);
-    const transcriptDataPointIds = [...new Set(junctionRows.map((j) => j.transcriptDataPointId))].slice(
-      0,
-      MAX_SELECTED_TRANSCRIPT_DATA_POINTS_FOR_SLIDE_COACH,
-    );
     dispatch(PitchDeckSlideStudioActions.setPostingMessage(true));
     dispatch(PitchDeckSlideStudioActions.setChatPostError(null));
     try {
@@ -48,7 +40,6 @@ export const sendPitchDeckSlideStudioMessageThunk = (
         pitchDeckId,
         slideKey,
         content.trim(),
-        transcriptDataPointIds.length > 0 ? transcriptDataPointIds : undefined,
       );
       if (!res.success) {
         dispatch(PitchDeckSlideStudioActions.setChatPostError(res.error));

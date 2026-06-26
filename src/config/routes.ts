@@ -12,3 +12,6 @@ export const GRAPHICS_STUDIO_PATH = "/graphics-studio";
 
 /** Pitch decks studio route. */
 export const PITCH_DECKS_PATH = "/pitch-decks";
+
+/** Business context (what-is facts) route. */
+export const BUSINESS_CONTEXT_PATH = "/business-context-page";

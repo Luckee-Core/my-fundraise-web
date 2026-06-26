@@ -1,13 +1,11 @@
 import type { PitchDeckSlideKey } from './PitchDeckSlide';
 
 export type PitchDeckGuidanceEvidence = {
-  sourceType: 'transcript_data_point' | 'pitch_deck_feedback' | 'business_fact';
+  sourceType: 'business_fact';
   sourceId: string;
   content: string;
   tags: string[];
   sourceContext?: string;
-  feedbackType?: string;
-  severity?: string;
   confidenceScore?: number;
 };
 

@@ -10,10 +10,6 @@ type PitchDeckBuilderState = {
   activeStudioSlideKey: PitchDeckSlideStudioKey;
   /** Builder column overflow (⋯) menu. */
   isBuilderOverflowMenuOpen: boolean;
-  /** Search text for YouTube transcript data points panel (Pitch Deck Studio). */
-  transcriptDataPointsContextSearchQuery: string;
-  /** When set, limit panel list to one transcript id; empty string = all. */
-  transcriptDataPointsContextTranscriptFilterId: string;
 };
 
 const initialState: PitchDeckBuilderState = {
@@ -23,8 +19,6 @@ const initialState: PitchDeckBuilderState = {
   selectedDeckId: null,
   activeStudioSlideKey: 'cover',
   isBuilderOverflowMenuOpen: false,
-  transcriptDataPointsContextSearchQuery: '',
-  transcriptDataPointsContextTranscriptFilterId: '',
 };
 
 export const pitchDeckBuilderSlice = createSlice({
@@ -51,16 +45,6 @@ export const pitchDeckBuilderSlice = createSlice({
     },
     setBuilderOverflowMenuOpen: (state, action: PayloadAction<boolean>) => {
       state.isBuilderOverflowMenuOpen = action.payload;
-    },
-    setTranscriptDataPointsContextSearchQuery: (state, action: PayloadAction<string>) => {
-      state.transcriptDataPointsContextSearchQuery = action.payload;
-    },
-    setTranscriptDataPointsContextTranscriptFilterId: (state, action: PayloadAction<string>) => {
-      state.transcriptDataPointsContextTranscriptFilterId = action.payload;
-    },
-    resetTranscriptDataPointsContextPanel: (state) => {
-      state.transcriptDataPointsContextSearchQuery = '';
-      state.transcriptDataPointsContextTranscriptFilterId = '';
     },
     reset: () => initialState,
   },
