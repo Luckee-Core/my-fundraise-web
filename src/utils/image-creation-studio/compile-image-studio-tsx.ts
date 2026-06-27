@@ -14,7 +14,7 @@ export const compileImageStudioTsx = (tsx: string): { code: string } | { error: 
     const result = Babel.transform(source, {
       filename: "image-studio-preview.tsx",
       presets: [
-        ["typescript", { isTSX: true, allExtensions: true }],
+        "typescript",
         "react",
         ["env", { modules: "commonjs", targets: { chrome: "120" } }],
       ],

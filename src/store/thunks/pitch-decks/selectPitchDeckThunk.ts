@@ -1,28 +1,13 @@
 import type { AppThunk } from '../../store';
-import {
-  createDefaultPitchDeckSlideContent,
-  type CurrentPitchDeck,
-  type PitchDeckSlide,
-  type PitchDeckSlideContent,
-  PITCH_DECK_SLIDE_ORDER,
-} from '@/model/pitch-deck';
+import type { CurrentPitchDeck } from '@/model/pitch-deck';
 import { CurrentPitchDeckActions } from '../../current/currentPitchDeck';
+import { CurrentPitchDeckSlideEditorActions } from '../../current/currentPitchDeckSlideEditor';
 import { PitchDeckBuilderActions } from '../../builders/pitchDeckBuilder';
 import { PitchDeckSlidesActions } from '../../dumps/pitchDeckSlides';
 import { getPitchDeckSlidesByPitchDeckId } from '@/api';
-import { loadPitchDeckIntroSlideGraphicsThunk } from '../pitch-deck-intro-slide-graphics/loadPitchDeckIntroSlideGraphicsThunk';
+import { selectPitchDeckSlideThunk } from '../pitch-deck-slides';
 
 type ResponseType = Promise<200 | 400 | 500>;
-
-const hydrateSlides = (slides: PitchDeckSlide[]): PitchDeckSlideContent => {
-  const base = createDefaultPitchDeckSlideContent();
-  slides.forEach((slide) => {
-    if (PITCH_DECK_SLIDE_ORDER.includes(slide.slideKey)) {
-      base[slide.slideKey] = (slide.contentJson ?? {}) as any;
-    }
-  });
-  return base;
-};
 
 export const selectPitchDeckThunk = (deckId: string): AppThunk<ResponseType> => {
   return async (dispatch, getState): ResponseType => {
@@ -34,16 +19,15 @@ export const selectPitchDeckThunk = (deckId: string): AppThunk<ResponseType> => 
     const slides = slidesResponse.data ?? [];
     dispatch(PitchDeckSlidesActions.setPitchDeckSlides(slides));
 
-    const next: CurrentPitchDeck = {
-      ...deck,
-      slides: slides.length > 0 ? hydrateSlides(slides) : createDefaultPitchDeckSlideContent(),
-    };
-
+    const next: CurrentPitchDeck = { ...deck };
     dispatch(CurrentPitchDeckActions.setCurrentPitchDeck(next));
     dispatch(PitchDeckBuilderActions.setSelectedDeckId(deckId));
 
-    if (deck.deckType === 'intro_screener') {
-      void dispatch(loadPitchDeckIntroSlideGraphicsThunk(deckId));
+    const firstSlide = [...slides].sort((a, b) => a.position - b.position)[0];
+    if (firstSlide) {
+      void dispatch(selectPitchDeckSlideThunk(firstSlide.id));
+    } else {
+      dispatch(CurrentPitchDeckSlideEditorActions.resetSlideEditorState());
     }
 
     return Promise.resolve(200);

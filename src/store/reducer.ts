@@ -11,14 +11,13 @@ import { graphicsReducer } from "./dumps/graphics";
 import pitchDecksReducer from "./dumps/pitchDecks";
 import pitchDeckSlidesReducer from "./dumps/pitchDeckSlides";
 import pitchDeckSlideGuidanceReducer from "./dumps/pitchDeckSlideGuidance";
-import pitchDeckIntroSlideGraphicJunctionsReducer from "./dumps/pitchDeckIntroSlideGraphicJunctions";
-import pitchDeckSlideStudioReducer from "./dumps/pitchDeckSlideStudio";
 import businessContextSectionsReducer from "./dumps/businessContextSections";
 import businessFactsReducer from "./dumps/businessFacts";
 import currentInvestorReducer from "./current/currentInvestor";
 import { currentGraphicReducer } from "./current/currentGraphic";
 import { currentStudioEditorReducer } from "./current/currentStudioEditor";
 import currentPitchDeckReducer from "./current/currentPitchDeck";
+import { currentPitchDeckSlideEditorReducer } from "./current/currentPitchDeckSlideEditor";
 
 export const rootReducer = combineReducers({
   app: appReducer,
@@ -34,11 +33,10 @@ export const rootReducer = combineReducers({
   pitchDecks: pitchDecksReducer,
   pitchDeckSlides: pitchDeckSlidesReducer,
   pitchDeckSlideGuidance: pitchDeckSlideGuidanceReducer,
-  pitchDeckIntroSlideGraphicJunctions: pitchDeckIntroSlideGraphicJunctionsReducer,
-  pitchDeckSlideStudio: pitchDeckSlideStudioReducer,
   businessContextSections: businessContextSectionsReducer,
   businessFacts: businessFactsReducer,
   businessContextBuilder: businessContextBuilderReducer,
   pitchDeckBuilder: pitchDeckBuilderReducer,
   currentPitchDeck: currentPitchDeckReducer,
+  currentPitchDeckSlideEditor: currentPitchDeckSlideEditorReducer,
 });

@@ -1,23 +1,20 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { PitchDeckSlideStudioKey } from '@/model/pitch-deck';
 
 type PitchDeckBuilderState = {
   isCreateModalOpen: boolean;
+  isAddSlideModalOpen: boolean;
   isSaving: boolean;
   errorMessage: string | null;
   selectedDeckId: string | null;
-  /** Active slide tab in Pitch Deck Studio (chat + builder split). */
-  activeStudioSlideKey: PitchDeckSlideStudioKey;
-  /** Builder column overflow (⋯) menu. */
   isBuilderOverflowMenuOpen: boolean;
 };
 
 const initialState: PitchDeckBuilderState = {
   isCreateModalOpen: false,
+  isAddSlideModalOpen: false,
   isSaving: false,
   errorMessage: null,
   selectedDeckId: null,
-  activeStudioSlideKey: 'cover',
   isBuilderOverflowMenuOpen: false,
 };
 
@@ -31,6 +28,12 @@ export const pitchDeckBuilderSlice = createSlice({
     closeCreateModal: (state) => {
       state.isCreateModalOpen = false;
     },
+    openAddSlideModal: (state) => {
+      state.isAddSlideModalOpen = true;
+    },
+    closeAddSlideModal: (state) => {
+      state.isAddSlideModalOpen = false;
+    },
     setIsSaving: (state, action: PayloadAction<boolean>) => {
       state.isSaving = action.payload;
     },
@@ -39,9 +42,6 @@ export const pitchDeckBuilderSlice = createSlice({
     },
     setSelectedDeckId: (state, action: PayloadAction<string | null>) => {
       state.selectedDeckId = action.payload;
-    },
-    setActiveStudioSlideKey: (state, action: PayloadAction<PitchDeckSlideStudioKey>) => {
-      state.activeStudioSlideKey = action.payload;
     },
     setBuilderOverflowMenuOpen: (state, action: PayloadAction<boolean>) => {
       state.isBuilderOverflowMenuOpen = action.payload;

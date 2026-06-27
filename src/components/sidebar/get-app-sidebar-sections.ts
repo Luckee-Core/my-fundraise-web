@@ -1,14 +1,16 @@
 import type { SidebarSection } from "./types";
 import {
   BUSINESS_CONTEXT_PATH,
+  DECK_E_LIVE_REVIEW_PAGE_PATH,
   GRAPHICS_PATH,
   GRAPHICS_STUDIO_PATH,
   INVESTOR_DETAIL_PAGE_PATH,
   INVESTORS_PATH,
+  PITCH_DECK_DETAIL_PAGE_PATH,
   PITCH_DECKS_PATH,
 } from "@/config/routes";
 
-/** Flat primary nav: Investors, Graphics, Pitch Decks, Business Context. */
+/** Flat primary nav: Investors, Graphics, Pitch Decks, Deck E review, Business Context. */
 export const getAppSidebarSections = (): SidebarSection[] => [
   {
     title: "",
@@ -26,7 +28,12 @@ export const getAppSidebarSections = (): SidebarSection[] => [
       {
         name: "Pitch Decks",
         href: PITCH_DECKS_PATH,
-        activePathPrefixes: [PITCH_DECKS_PATH],
+        activePathPrefixes: [PITCH_DECKS_PATH, PITCH_DECK_DETAIL_PAGE_PATH],
+      },
+      {
+        name: "Deck E live review",
+        href: DECK_E_LIVE_REVIEW_PAGE_PATH,
+        activePathPrefixes: [DECK_E_LIVE_REVIEW_PAGE_PATH],
       },
       {
         name: "Business Context",

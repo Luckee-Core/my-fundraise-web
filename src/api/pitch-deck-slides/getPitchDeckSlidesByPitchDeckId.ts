@@ -1,26 +1,7 @@
 import { API_CONFIG } from '@/config/api';
-import type { PitchDeckSlide, PitchDeckSlideKey } from '@/model/pitch-deck';
+import type { PitchDeckSlide } from '@/model/pitch-deck';
 import type { ApiResponse } from '../types';
-
-type PitchDeckSlideApiRow = {
-  id: string;
-  pitch_deck_id: string;
-  slide_key: string;
-  content_json: Record<string, any>;
-  position: number;
-  created_at: string;
-  updated_at: string;
-};
-
-const toPitchDeckSlide = (row: PitchDeckSlideApiRow): PitchDeckSlide => ({
-  id: row.id,
-  pitchDeckId: row.pitch_deck_id,
-  slideKey: row.slide_key as PitchDeckSlideKey,
-  contentJson: row.content_json ?? {},
-  position: row.position,
-  createdAt: row.created_at,
-  updatedAt: row.updated_at,
-});
+import { toPitchDeckSlide, type PitchDeckSlideApiRow } from './map-pitch-deck-slide-row';
 
 export const getPitchDeckSlidesByPitchDeckId = async (
   pitchDeckId: string

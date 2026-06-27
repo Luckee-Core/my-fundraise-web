@@ -1,2 +1,5 @@
 export { getPitchDeckSlidesByPitchDeckId } from './getPitchDeckSlidesByPitchDeckId';
-export { upsertPitchDeckSlide } from './upsertPitchDeckSlide';
+export { createPitchDeckSlide } from './createPitchDeckSlide';
+export { updatePitchDeckSlide } from './updatePitchDeckSlide';
+export { reorderPitchDeckSlides } from './reorderPitchDeckSlides';
+export { deletePitchDeckSlide } from './deletePitchDeckSlide';

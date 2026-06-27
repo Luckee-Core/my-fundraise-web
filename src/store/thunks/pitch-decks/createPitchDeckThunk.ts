@@ -1,13 +1,10 @@
 import type { AppThunk } from '../../store';
-import {
-  createDefaultPitchDeckSlideContent,
-  type CurrentPitchDeck,
-  type PitchDeckType,
-} from '@/model/pitch-deck';
+import type { CurrentPitchDeck, PitchDeckType } from '@/model/pitch-deck';
 import { PitchDeckBuilderActions } from '../../builders/pitchDeckBuilder';
 import { PitchDecksActions } from '../../dumps/pitchDecks';
 import { CurrentPitchDeckActions } from '../../current/currentPitchDeck';
 import { createPitchDeck } from '@/api';
+import { seedDefaultPitchDeckSlidesThunk, selectPitchDeckSlideThunk } from '../pitch-deck-slides';
 
 type ResponseType = Promise<200 | 400 | 500>;
 
@@ -19,7 +16,7 @@ type CreatePitchDeckPayload = {
 export const createPitchDeckThunk = (
   payload: CreatePitchDeckPayload
 ): AppThunk<ResponseType> => {
-  return async (dispatch): ResponseType => {
+  return async (dispatch, getState): ResponseType => {
     try {
       dispatch(PitchDeckBuilderActions.setIsSaving(true));
       dispatch(PitchDeckBuilderActions.setErrorMessage(null));
@@ -36,17 +33,22 @@ export const createPitchDeckThunk = (
       }
       const deck = response.data;
 
-      const currentDeck: CurrentPitchDeck = {
-        ...deck,
-        slides: createDefaultPitchDeckSlideContent(),
-      };
+      const currentDeck: CurrentPitchDeck = { ...deck };
 
       dispatch(PitchDecksActions.upsertPitchDeck(deck));
       dispatch(CurrentPitchDeckActions.setCurrentPitchDeck(currentDeck));
       dispatch(PitchDeckBuilderActions.setSelectedDeckId(deck.id));
+
+      const seedStatus = await dispatch(seedDefaultPitchDeckSlidesThunk(deck.id));
+      const slides = Object.values(getState().pitchDeckSlides)
+        .filter((slide) => slide.pitchDeckId === deck.id)
+        .sort((a, b) => a.position - b.position);
+      if (slides[0]) {
+        await dispatch(selectPitchDeckSlideThunk(slides[0].id));
+      }
       dispatch(PitchDeckBuilderActions.closeCreateModal());
       dispatch(PitchDeckBuilderActions.setIsSaving(false));
-      return 200;
+      return seedStatus === 200 ? 200 : 500;
     } catch (error: unknown) {
       dispatch(
         PitchDeckBuilderActions.setErrorMessage(

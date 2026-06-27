@@ -24,7 +24,7 @@ export const generateSlideGuidanceThunk = (
         userId,
         pitchDeckId: deck.id,
         slideKey,
-        currentSlideData: (deck.slides[slideKey] as Record<string, any>) ?? {},
+        currentSlideData: {},
       });
 
       if (!response.success || !response.data) {
