@@ -1,5 +1,5 @@
 import type { Investor } from '@/model/investor';
-import { parseInvestorStatusFromApi } from '@/utils/investors';
+import { parseInvestorStatusFromApi } from '@/packages/investors/utils';
 
 export type InvestorApiRow = {
   id: string;

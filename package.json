@@ -1,7 +1,16 @@
 {
-  "name": "nextjs-template",
+  "name": "my-fundraise-web",
   "version": "0.1.0",
-  "private": true,
+  "description": "Open-source fundraise CRM — investors, graphics studio, pitch deck coach",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Luckee-Core/my-fundraise-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Luckee-Core/my-fundraise-web/issues"
+  },
+  "homepage": "https://github.com/Luckee-Core/my-fundraise-web#readme",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

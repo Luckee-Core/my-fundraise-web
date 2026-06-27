@@ -4,7 +4,7 @@ import { MoreHorizontal } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { formatDateMedium } from '@/utils/date-time';
-import { getInvestorStatusLabel } from '@/utils/investors';
+import { getInvestorStatusLabel } from '@/packages/investors/utils';
 import { INVESTOR_STATUSES, type InvestorStatus } from '@/model/investor/InvestorStatus';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { InvestorBuilderActions } from '@/store/builders';

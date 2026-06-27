@@ -15,8 +15,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js App",
-  description: "Next.js template with Redux and Tailwind",
+  title: {
+    default: 'My Fundraise',
+    template: '%s · My Fundraise',
+  },
+  description:
+    'Open-source fundraise CRM — investors, graphics studio, pitch deck coach on Next.js + Express + Supabase.',
 };
 
 export default function RootLayout({
@@ -27,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-gray-900`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
         <ReduxProvider>{children}</ReduxProvider>
         <Toaster richColors position="top-right" />

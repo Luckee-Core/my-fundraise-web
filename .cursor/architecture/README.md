@@ -28,6 +28,7 @@ ADRs keep implementation consistent by documenting:
 
 19. [019 – App shell and flat sidebar](./019-app-shell-flat-sidebar.md) — `AppLayout`, Investors / Graphics / Pitch Decks nav.
 20. [020 – Graphics TSX preview](./020-graphics-tsx-preview.md) — iframe compile pipeline + PNG export.
+21. [021 – Package layout (My Fundraise)](./021-package-layout.md) — Screen map, utils in packages.
 
 ## How to use
 
