@@ -90,17 +90,24 @@ On-screen copy for slides **1–11**. TSX is authoritative for Graphics preview 
 
 **Headline**
 
-- Two revenue streams. One module menu.
+- Install once. Luckee Care keeps it running.
 
-**Stream 1**
+**Two columns** (mirror Market slide — SMB | Household)
 
-- **Installation + maintenance** — hardware, Luckee modules on your LAN, ongoing support contract.
+| | **Small business** | **Household ($200k–$1M)** |
+|---|-------------------|---------------------------|
+| Year-one install | **~$1,500–2,500** | **~$2,500–4,000** |
+| Box | Standard office desktop | Upgraded — more power for home modules |
+| Warranty | 6–12 mo + 2 semiannual check-ups | Same |
+| Luckee Care | ~$250–350/yr from year two | ~$450–600/yr premium from year two |
+| Growth | Module adds + light custom work | More modules + more custom builds |
+| Lifetime value | **~$5k** | **~$10k** |
 
-**Stream 2**
+**Footer**
 
-- **Pro Cloud** — same modules, hosted by Luckee.
+- Same module menu · HVAC-style service · year one is the install invoice — LTV builds through Care and expansion
 
-**Note:** No cert fees, directory fees, or marketplace on this slide.
+**Speaker note:** Market TAM math implies **$5k SMB / $10k household** LTV ($175B÷35M; $180B÷18M). Homes pay for a stronger box upfront and keep buying specific modules and custom work. No Pro Cloud on this slide.
 
 ---
 
@@ -122,19 +129,25 @@ On-screen copy for slides **1–11**. TSX is authoritative for Graphics preview 
 
 **Headline**
 
-- Cloud sprawl vs GPU-heavy on-prem vs Luckee.
+- Less GPU. More software. AI where it helps.
 
-**Rows**
+**Matrix** (features on left; Luckee | Cloud AI / Big SaaS | GPU on-prem appliances on top)
 
-| | Cloud AI / Big SaaS | Other on-prem AI models (DevXT, etc.) | Luckee |
-|---|---------------------|----------------------------------------|--------|
-| **Focus** | Vendor-owned memory; bolt-on AI | Larger GPUs; always-on agents; open-ended chat | Module menu; AIP/NBA; less GPU |
-| **Install** | None — SaaS only | Appliance drop-ship | Luckee installs and maintains |
-| **Control** | Their cloud | Your hardware, their agent contract | Your data; operator approves actions |
+| Feature / benefit | Luckee | Cloud | GPU on-prem |
+|-------------------|--------|-------|-------------|
+| Software + Postgres run the workflow loop | ✓ | — | — |
+| AIP + NBA — staged AI; operator approves | ✓ | ~ | — |
+| Data and workflows stay on your LAN | ✓ | — | ✓ |
+| Installed and maintained like traditional software | ✓ | — | ~ |
+| Accessible brain box — minimal GPU, retail-class desktop | ✓ | ~ | — |
+
+Symbols: ✓ strong, ~ partial, — weak / not the model.
 
 **Close**
 
-- DevXT-class appliances compete on **inference duty cycle**. Luckee competes on **workflows you own**.
+- Low GPU need = an AI brain anyone can afford to install.
+
+**Speaker note:** Others optimize for full-loop AI (cloud or GPU appliances). Luckee runs software with AIP/NBA at bounded stages. Tie accessibility close to business model — retail-class desktop, not GPU appliance budgets.
 
 ---
 

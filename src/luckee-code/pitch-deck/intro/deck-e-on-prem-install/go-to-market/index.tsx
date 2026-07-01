@@ -2,7 +2,7 @@
 
 import { LuckeeMark } from '../_shared/luckee-mark';
 
-/** Deck E slide 7 (Go to market). Founder-led Philly installs. Copy: slide-intros.md §7. */
+/** Deck E slide 6 (Go to market). Founder-led Philly installs. Copy: slide-intros.md §6. */
 const PitchDeckIntroDeckEOnPremGoToMarket = () => {
   return (
     <div className={styles.root}>
