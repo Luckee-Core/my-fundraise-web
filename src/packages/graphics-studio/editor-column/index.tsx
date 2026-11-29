@@ -7,8 +7,8 @@ import { TsxEditorPane } from '@/components/tsx-editor';
 
 export const GraphicsStudioEditorColumn = () => {
   const dispatch = useAppDispatch();
-  const tsxDraft = useAppSelector((s) => s.currentStudioEditor.tsxDraft);
-  const isSavingDraft = useAppSelector((s) => s.currentStudioEditor.isSavingDraft);
+  const currentStudioEditor = useAppSelector((s) => s.currentStudioEditor);
+  const { tsxDraft, isSavingDraft } = currentStudioEditor;
 
   return (
     <TsxEditorPane

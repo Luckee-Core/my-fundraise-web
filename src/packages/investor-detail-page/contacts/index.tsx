@@ -19,7 +19,8 @@ export const InvestorDetailContactsPanel = () => {
   const dispatch = useAppDispatch();
   const investor = useAppSelector((state) => state.currentInvestor);
   const investorsById = useAppSelector((state) => state.investors);
-  const detailLoadStatus = useAppSelector((state) => state.investorBuilder.detailLoadStatus);
+  const investorBuilder = useAppSelector((state) => state.investorBuilder);
+  const { detailLoadStatus } = investorBuilder;
   const investorContacts = useAppSelector((state) => state.investorContacts);
 
   const [editingContactId, setEditingContactId] = useState<string | null>(null);

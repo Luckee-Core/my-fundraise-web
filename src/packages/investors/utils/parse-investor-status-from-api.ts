@@ -2,7 +2,7 @@ import {
   DEFAULT_INVESTOR_STATUS,
   INVESTOR_STATUSES,
   type InvestorStatus,
-} from '@/model/investor/InvestorStatus';
+} from '@/model/investor';
 
 /**
  * Maps API `status` (nullable or unknown) to a known {@link InvestorStatus}.

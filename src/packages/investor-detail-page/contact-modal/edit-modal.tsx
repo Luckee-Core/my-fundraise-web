@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { updateInvestorContactThunk } from '@/store/thunks/investor-contacts';
@@ -14,7 +14,8 @@ type Props = {
 export const InvestorContactEditModal = (props: Props) => {
   const { contactId, isOpen, onClose } = props;
   const dispatch = useAppDispatch();
-  const row = useAppSelector((state) => state.investorContacts[contactId]);
+  const investorContacts = useAppSelector((state) => state.investorContacts);
+  const row = useMemo(() => investorContacts[contactId], [investorContacts, contactId]);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState('');

@@ -2,9 +2,12 @@ import type { AppThunk } from '../../store';
 import { createPitchDeckSlide } from '@/api';
 import {
   PITCH_DECK_SLIDE_TEMPLATE_ORDER,
+  getPitchDeckSlideTsx,
   type PitchDeckSlideTemplateKey,
 } from '@/model/pitch-deck';
 import { PitchDeckSlidesActions } from '../../dumps/pitchDeckSlides';
+import { PitchDeckBuilderActions } from '../../builders/pitchDeckBuilder';
+import { CurrentPitchDeckSlideEditorActions } from '../../current/currentPitchDeckSlideEditor';
 import {
   getPitchDeckSlideTemplateLabel,
   getPitchDeckSlideTemplateTsx,
@@ -45,10 +48,10 @@ export type AddPitchDeckSlidePayload = {
 /** Creates a slide at the end of the deck and selects it. */
 export const addPitchDeckSlideThunk = (
   payload: AddPitchDeckSlidePayload = {}
-): AppThunk<Promise<string | null>> => {
-  return async (dispatch, getState): Promise<string | null> => {
+): AppThunk<ResponseType> => {
+  return async (dispatch, getState): ResponseType => {
     const currentPitchDeck = getState().currentPitchDeck;
-    if (!currentPitchDeck) return null;
+    if (!currentPitchDeck) return 400;
 
     const slides = Object.values(getState().pitchDeckSlides)
       .filter((slide) => slide.pitchDeckId === currentPitchDeck.id)
@@ -67,12 +70,21 @@ export const addPitchDeckSlideThunk = (
       contentJson: { tsx: getPitchDeckSlideTemplateTsx(templateKey as PitchDeckSlideTemplateKey | null) },
       position,
     });
-    if (!response.success || !response.data) return null;
+    if (!response.success || !response.data) return 500;
 
     dispatch(PitchDeckSlidesActions.upsertPitchDeckSlide(response.data));
     dispatch(PitchDeckBuilderActions.closeAddSlideModal());
-    return response.data.id;
+
+    const slide = response.data;
+    const tsx =
+      getPitchDeckSlideTsx(slide) ||
+      getPitchDeckSlideTemplateTsx(slide.templateKey as PitchDeckSlideTemplateKey | null);
+    dispatch(
+      CurrentPitchDeckSlideEditorActions.hydrateForSlide({
+        slideId: slide.id,
+        tsx,
+      })
+    );
+    return 200;
   };
 };
-
-import { PitchDeckBuilderActions } from '../../builders/pitchDeckBuilder';

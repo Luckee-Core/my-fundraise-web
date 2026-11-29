@@ -10,7 +10,7 @@ Graphics studio compiles operator TSX in the browser and renders a live preview 
 
 ## Decision
 
-### Pipeline (`src/utils/image-creation-studio/`)
+### Pipeline (`src/packages/graphics-studio/utils/`)
 
 1. `strip-react-imports-from-image-studio-tsx.ts` — remove imports the iframe cannot resolve
 2. `compile-image-studio-tsx.ts` — Babel in-browser TSX → CommonJS

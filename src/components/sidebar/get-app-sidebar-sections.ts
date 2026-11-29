@@ -5,12 +5,14 @@ import {
   GRAPHICS_PATH,
   GRAPHICS_STUDIO_PATH,
   INVESTOR_DETAIL_PAGE_PATH,
+  INVESTOR_DISCOVERY_PATH,
+  INVESTOR_DISCOVERY_RUN_DETAIL_PAGE_PATH,
   INVESTORS_PATH,
   PITCH_DECK_DETAIL_PAGE_PATH,
   PITCH_DECKS_PATH,
 } from "@/config/routes";
 
-/** Flat primary nav: Investors, Graphics, Pitch Decks, Deck E review, Business Context. */
+/** Flat primary nav: Investors, Investor Discovery, Graphics, Pitch Decks, Deck E review, Business Context. */
 export const getAppSidebarSections = (): SidebarSection[] => [
   {
     title: "",
@@ -19,6 +21,11 @@ export const getAppSidebarSections = (): SidebarSection[] => [
         name: "Investors",
         href: INVESTORS_PATH,
         activePathPrefixes: [INVESTORS_PATH, INVESTOR_DETAIL_PAGE_PATH],
+      },
+      {
+        name: "Investor Discovery",
+        href: INVESTOR_DISCOVERY_PATH,
+        activePathPrefixes: [INVESTOR_DISCOVERY_PATH, INVESTOR_DISCOVERY_RUN_DETAIL_PAGE_PATH],
       },
       {
         name: "Graphics",

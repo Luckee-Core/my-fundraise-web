@@ -11,7 +11,7 @@ import {
   isStudioPreviewMeasuredHeightCredible,
   measureStudioPreviewIframeContentHeightPx,
   resolveStudioPreviewHeightPx,
-} from '@/utils/image-creation-studio';
+} from '@/packages/graphics-studio/utils';
 
 const TSX_PREVIEW_DEBOUNCE_MS = 400;
 

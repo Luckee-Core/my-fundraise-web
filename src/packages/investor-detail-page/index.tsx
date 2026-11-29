@@ -13,8 +13,8 @@ import { InvestorDetailPasteContactsButton, InvestorDetailPasteFundProfileButton
 export const InvestorDetailPage = () => {
   const dispatch = useAppDispatch();
   const current = useAppSelector((state) => state.currentInvestor);
-  const lastOpenedId = useAppSelector((state) => state.investorBuilder.lastOpenedInvestorId);
-  const detailLoadStatus = useAppSelector((state) => state.investorBuilder.detailLoadStatus);
+  const investorBuilder = useAppSelector((state) => state.investorBuilder);
+  const { lastOpenedInvestorId: lastOpenedId, detailLoadStatus } = investorBuilder;
 
   useRegisterBreadcrumbTrail(
     () => [

@@ -1,5 +1,7 @@
 # 004 - API Integration Patterns (Next.js)
 
+> **My Fundraise HTTP:** Browser calls **my-fundraise-express-server** only via `src/api/**` per [022 – Express companion API](./022-express-companion-api.md). Do not add business logic in `src/app/api/**`.
+
 ## Objective
 
 Define one consistent API integration pattern for this Next.js codebase so data flow, typing, and error handling are predictable.

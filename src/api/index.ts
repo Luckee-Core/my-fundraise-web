@@ -4,3 +4,4 @@ export * from "./graphics";
 export * from "./pitch-decks";
 export * from "./pitch-deck-guidance";
 export * from "./pitch-deck-slides";
+export * from "./investor-discovery";

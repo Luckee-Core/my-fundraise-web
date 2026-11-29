@@ -28,13 +28,13 @@ const getDefaultUrl = (): string => {
     return process.env.NEXT_PUBLIC_API_URL;
   }
 
-  return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+  return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3018';
 };
 
 const getServerUrl = (): string => {
   const explicit = process.env.NEXT_PUBLIC_SERVER_URL?.trim();
   const fallbackFromApi = process.env.NEXT_PUBLIC_API_URL?.trim();
-  const devDefault = 'http://localhost:3009';
+  const devDefault = 'http://localhost:3019';
 
   if (isProductionEnvironment() && !isNextProductionBuildPhase()) {
     const url = explicit || fallbackFromApi;
@@ -50,7 +50,7 @@ const getServerUrl = (): string => {
 };
 
 export const API_CONFIG = {
-  LOCAL: 'http://localhost:3009',
+  LOCAL: 'http://localhost:3019',
   DEFAULT: getDefaultUrl(),
   SERVER_URL: getServerUrl(),
 } as const;
@@ -70,7 +70,7 @@ export const getApiUrl = (environment?: ApiEnvironment): string => {
     throw new Error('NEXT_PUBLIC_API_URL must be set for production environment.');
   }
 
-  return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+  return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3018';
 };
 
 /**

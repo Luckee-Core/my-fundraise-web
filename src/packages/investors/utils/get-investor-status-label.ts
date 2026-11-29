@@ -1,4 +1,4 @@
-import type { InvestorStatus } from '@/model/investor/InvestorStatus';
+import type { InvestorStatus } from '@/model/investor';
 
 const LABELS: Record<InvestorStatus, string> = {
   not_contacted: 'Not Contacted',

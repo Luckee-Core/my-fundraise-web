@@ -16,7 +16,8 @@ export const GraphicsStudioBuilderColumnActions = (
 ) => {
   const { previewHasContent } = props;
   const dispatch = useAppDispatch();
-  const isDownloadingPreviewPng = useAppSelector((s) => s.currentStudioEditor.isDownloadingPreviewPng);
+  const currentStudioEditor = useAppSelector((s) => s.currentStudioEditor);
+  const { isDownloadingPreviewPng } = currentStudioEditor;
 
   return (
     <div className={styles.root}>

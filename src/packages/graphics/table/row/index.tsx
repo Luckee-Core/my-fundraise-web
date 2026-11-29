@@ -1,13 +1,13 @@
 'use client';
 
-import { startTransition, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { MoreHorizontal } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { getGraphicGenerationStatus } from '@/api/graphics';
 import { GRAPHICS_STUDIO_PATH } from '@/config/routes';
 import { deleteGraphicThunk, generateGraphicTsxThunk, openGraphicStudioByIdThunk } from '@/store/thunks/graphics';
-import { formatDateMedium } from '@/utils/date/format-date-medium';
+import { formatDateMedium } from '@/utils/date-time/formatDateMedium';
 
 type GraphicsTableRowProps = {
   graphicId: string;
@@ -37,7 +37,11 @@ const statusClass = (status: ReturnType<typeof getGraphicGenerationStatus>): str
 
 export const GraphicsTableRow = (props: GraphicsTableRowProps) => {
   const { graphicId } = props;
-  const graphic = useAppSelector((s) => s.graphics[graphicId]);
+  const graphicsById = useAppSelector((s) => s.graphics);
+  const graphic = useMemo(
+    () => graphicsById[graphicId],
+    [graphicsById, graphicId],
+  );
   const dispatch = useAppDispatch();
   const router = useRouter();
 

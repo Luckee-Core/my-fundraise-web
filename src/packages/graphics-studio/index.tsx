@@ -6,7 +6,7 @@ import { useAppDispatch, useAppSelector } from '@/store';
 import { CurrentStudioEditorActions } from '@/store/current/currentStudioEditor';
 import { GRAPHICS_PATH, GRAPHICS_STUDIO_PATH } from '@/config/routes';
 import { useRegisterBreadcrumbTrail } from '@/utils/navigation';
-import { parseStudioDraftFromMetadata } from '@/utils/image-creation-studio';
+import { parseStudioDraftFromMetadata } from '@/packages/graphics-studio/utils';
 import { GraphicsStudioBuilderColumn } from './builder-column';
 import { GraphicsStudioEditorColumn } from './editor-column';
 import { GraphicsStudioHeader } from './header';

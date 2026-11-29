@@ -18,6 +18,12 @@ import { currentGraphicReducer } from "./current/currentGraphic";
 import { currentStudioEditorReducer } from "./current/currentStudioEditor";
 import currentPitchDeckReducer from "./current/currentPitchDeck";
 import { currentPitchDeckSlideEditorReducer } from "./current/currentPitchDeckSlideEditor";
+import investorDiscoveryRunsReducer from "./dumps/investorDiscoveryRuns";
+import investorCandidatesReducer from "./dumps/investorCandidates";
+import currentInvestorDiscoveryRunReducer from "./current/currentInvestorDiscoveryRun";
+import currentInvestorDiscoveryRunDraftReducer from "./current/currentInvestorDiscoveryRunDraft";
+import investorDiscoveryBuilderReducer from "./builders/investorDiscoveryBuilder";
+import { investorsFilters } from './filters';
 
 export const rootReducer = combineReducers({
   app: appReducer,
@@ -39,4 +45,10 @@ export const rootReducer = combineReducers({
   pitchDeckBuilder: pitchDeckBuilderReducer,
   currentPitchDeck: currentPitchDeckReducer,
   currentPitchDeckSlideEditor: currentPitchDeckSlideEditorReducer,
+  investorsFilters,
+  investorDiscoveryRuns: investorDiscoveryRunsReducer,
+  investorCandidates: investorCandidatesReducer,
+  currentInvestorDiscoveryRun: currentInvestorDiscoveryRunReducer,
+  currentInvestorDiscoveryRunDraft: currentInvestorDiscoveryRunDraftReducer,
+  investorDiscoveryBuilder: investorDiscoveryBuilderReducer,
 });

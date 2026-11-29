@@ -8,18 +8,14 @@ import { INVESTOR_DETAIL_PAGE_PATH } from '@/config/routes';
 import type { Investor } from '@/model/investor';
 import { formatDateWorkedShort } from '@/utils/date-time/formatDateWorkedShort';
 
-type Props = {
-  searchTerm: string;
-};
-
 const normalize = (value: string) => value.trim().toLowerCase();
 
-export const InvestorsTable = (props: Props) => {
-  const { searchTerm } = props;
+export const InvestorsTable = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const investorsRecord = useAppSelector((state) => state.investors);
   const investorContacts = useAppSelector((state) => state.investorContacts);
+  const filters = useAppSelector((state) => state.investorsFilters);
 
   const contactCountByInvestorId = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -31,7 +27,7 @@ export const InvestorsTable = (props: Props) => {
 
   const rows = useMemo(() => {
     const list = Object.values(investorsRecord) as Investor[];
-    const q = normalize(searchTerm);
+    const q = normalize(filters.searchTerm);
     const filtered =
       q.length === 0
         ? list
@@ -42,7 +38,7 @@ export const InvestorsTable = (props: Props) => {
     return filtered.sort(
       (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
     );
-  }, [investorsRecord, searchTerm]);
+  }, [investorsRecord, filters.searchTerm]);
 
   const handleOpen = (investorId: string) => {
     void dispatch(setCurrentInvestorThunk(investorId));

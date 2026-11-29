@@ -17,7 +17,8 @@ type Props = {
 export const PitchDeckSlideRail = (props: Props) => {
   const { slides } = props;
   const dispatch = useAppDispatch();
-  const activeSlideId = useAppSelector((s) => s.currentPitchDeckSlideEditor.activeSlideId);
+  const slideEditor = useAppSelector((s) => s.currentPitchDeckSlideEditor);
+  const { activeSlideId } = slideEditor;
 
   const handleSelect = (slideId: string) => {
     if (slideId === activeSlideId) return;

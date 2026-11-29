@@ -6,7 +6,7 @@ import { useAppDispatch } from '@/store';
 import type { PitchDeck, PitchDeckType } from '@/model/pitch-deck';
 import { PITCH_DECK_DETAIL_PAGE_PATH } from '@/config/routes';
 import { openPitchDeckDetailThunk } from '@/store/thunks/pitch-decks';
-import { formatDateMedium } from '@/utils/date/format-date-medium';
+import { formatDateMedium } from '@/utils/date-time/formatDateMedium';
 
 type PitchDecksTableRowProps = {
   deck: PitchDeck;

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAppDispatch, useAppSelector } from '@/store';
+import { useAppDispatch, useAppSelector, useAppStore } from '@/store';
 import { InvestorBuilderActions } from '@/store/builders';
 import {
   createInvestorThunk,
@@ -13,8 +13,10 @@ import { INVESTOR_DETAIL_PAGE_PATH } from '@/config/routes';
 
 export const AddInvestorModal = () => {
   const dispatch = useAppDispatch();
+  const store = useAppStore();
   const router = useRouter();
-  const isOpen = useAppSelector((state) => state.investorBuilder.isAddInvestorModalOpen);
+  const investorBuilder = useAppSelector((state) => state.investorBuilder);
+  const { isAddInvestorModalOpen: isOpen } = investorBuilder;
   const [name, setName] = useState('');
   const [website, setWebsite] = useState('');
   const [thesisNotes, setThesisNotes] = useState('');
@@ -36,7 +38,7 @@ export const AddInvestorModal = () => {
       return;
     }
     setIsSubmitting(true);
-    const result = await dispatch(
+    const status = await dispatch(
       createInvestorThunk({
         name: trimmedName,
         website: website.trim() || null,
@@ -45,13 +47,16 @@ export const AddInvestorModal = () => {
       })
     );
     setIsSubmitting(false);
-    if (result.status !== 200) {
+    if (status !== 200) {
       return;
     }
+    const createdId = store.getState().investorBuilder.lastCreatedInvestorId;
     handleClose();
-    void dispatch(setCurrentInvestorThunk(result.investor.id));
-    void dispatch(loadInvestorDetailThunk(result.investor.id));
-    router.push(INVESTOR_DETAIL_PAGE_PATH);
+    if (createdId) {
+      void dispatch(setCurrentInvestorThunk(createdId));
+      void dispatch(loadInvestorDetailThunk(createdId));
+      router.push(INVESTOR_DETAIL_PAGE_PATH);
+    }
   };
 
   if (!isOpen) {
