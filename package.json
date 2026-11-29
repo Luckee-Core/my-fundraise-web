@@ -1,7 +1,7 @@
 {
   "name": "my-fundraise-web",
   "version": "0.1.0",
-  "description": "Open-source fundraise CRM \u2014 investors, graphics studio, pitch deck coach",
+  "description": "Open-source fundraise CRM — investors, graphics studio, pitch deck coach",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -24,7 +24,7 @@
     "@types/uuid": "^10.0.0",
     "html2canvas": "^1.4.1",
     "lucide-react": "^1.21.0",
-    "next": "^16.2.7",
+    "next": "^16.4.6",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-redux": "^9.3.0",
@@ -40,7 +40,7 @@
     "@types/react": "^19.2.16",
     "@types/react-dom": "^19.2.3",
     "eslint": "^10.4.1",
-    "eslint-config-next": "^16.2.7",
+    "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3"
   }
