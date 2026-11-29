@@ -13,7 +13,8 @@ export const PitchDeckDetailHeader = () => {
   const dispatch = useAppDispatch();
   const currentPitchDeck = useAppSelector((s) => s.currentPitchDeck);
   const deckId = currentPitchDeck?.id;
-  const menuOpen = useAppSelector((s) => s.pitchDeckBuilder.isBuilderOverflowMenuOpen);
+  const pitchDeckBuilder = useAppSelector((s) => s.pitchDeckBuilder);
+  const { isBuilderOverflowMenuOpen: menuOpen } = pitchDeckBuilder;
   const menuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {

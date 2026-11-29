@@ -1,9 +1,16 @@
 import Link from 'next/link';
+import { INVESTORS_PATH } from '@/config/routes';
 import { LandingBrandMark } from '../brand-mark';
-import { DOCS_URL, GITHUB_WEB_URL, LANDING_FOOTER_TAGLINE } from '../content/landing-content';
+import {
+  API_DOCS_PATH,
+  GITHUB_WEB_URL,
+  LANDING_FOOTER_TAGLINE,
+  LEARN_PATH,
+  LUCKEE_SITE_URL,
+} from '../content/landing-content';
 
 /**
- * Landing page footer with brand, links, and attribution.
+ * Landing page footer — brand, Product / Learn columns, Luckee wordmark.
  */
 export const LandingFooter = () => {
   return (
@@ -13,31 +20,42 @@ export const LandingFooter = () => {
           <LandingBrandMark />
           <p className={styles.tagline}>{LANDING_FOOTER_TAGLINE}</p>
         </div>
-        <div className={styles.linksCol}>
-          <div className={styles.links}>
-            <a href="#features" className={styles.link}>
-              Features
-            </a>
-            <a href="#investors" className={styles.link}>
-              Investors
-            </a>
-            <a href="#open-source" className={styles.link}>
-              Open source
-            </a>
-            <Link href={DOCS_URL} className={styles.link}>
-              API docs
+        <div className={styles.cols}>
+          <div>
+            <p className={styles.colTitle}>Product</p>
+            <Link href={INVESTORS_PATH} className={styles.colLink}>
+              Open dashboard
             </Link>
+            <a href="#how-it-works" className={styles.colLink}>
+              Setup
+            </a>
             <a
               href={GITHUB_WEB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.link}
+              className={styles.colLink}
             >
               GitHub
             </a>
           </div>
-          <p className={styles.copyright}>Luckee-Core · MIT · © 2026</p>
+          <div>
+            <p className={styles.colTitle}>Learn</p>
+            <Link href={LEARN_PATH} className={styles.colLink}>
+              System overview
+            </Link>
+            <Link href={API_DOCS_PATH} className={styles.colLink}>
+              API reference
+            </Link>
+          </div>
         </div>
+        <a
+          href={LUCKEE_SITE_URL}
+          className={styles.wordmark}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Luckee
+        </a>
       </div>
     </footer>
   );
@@ -45,10 +63,16 @@ export const LandingFooter = () => {
 
 const styles = {
   footer: `border-t border-border`,
-  inner: `mx-auto max-w-7xl px-5 sm:px-8 py-12 grid gap-8 md:grid-cols-2`,
+  inner: `
+    mx-auto flex max-w-7xl flex-wrap items-start justify-between gap-8 px-5 py-12
+    sm:px-8
+  `,
   tagline: `mt-3 max-w-sm text-sm text-muted-foreground`,
-  linksCol: `md:text-right`,
-  links: `flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground md:justify-end`,
-  link: `hover:text-foreground`,
-  copyright: `mt-6 text-xs text-muted-foreground`,
-};
+  cols: `flex gap-12`,
+  colTitle: `text-xs font-semibold uppercase tracking-wide text-muted-foreground`,
+  colLink: `mt-2 block cursor-pointer text-sm hover:text-primary`,
+  wordmark: `
+    cursor-pointer text-sm font-semibold tracking-tight text-foreground
+    hover:text-primary transition-colors
+  `,
+} as const;

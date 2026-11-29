@@ -13,3 +13,7 @@ export { default as businessContextSections } from "./businessContextSections";
 export { BusinessContextSectionsActions } from "./businessContextSections";
 export { default as businessFacts } from "./businessFacts";
 export { BusinessFactsActions } from "./businessFacts";
+export { default as investorDiscoveryRuns } from "./investorDiscoveryRuns";
+export { InvestorDiscoveryRunsActions } from "./investorDiscoveryRuns";
+export { default as investorCandidates } from "./investorCandidates";
+export { InvestorCandidatesActions } from "./investorCandidates";

@@ -5,7 +5,7 @@ import { Loader2 } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { GraphicsBuilderActions } from '@/store/builders/graphicsBuilder';
 import { createAndGenerateGraphicThunk } from '@/store/thunks/graphics';
-import { SOCIAL_CANVAS_PRESETS, type SocialCanvasPreset } from '@/utils/image-creation-studio';
+import { SOCIAL_CANVAS_PRESETS, type SocialCanvasPreset } from '@/packages/graphics-studio/utils';
 
 const MAX_CREATIVE_BRIEF_CHARS = 4000;
 
@@ -14,13 +14,16 @@ const MAX_CREATIVE_BRIEF_CHARS = 4000;
  */
 export const GraphicsListCreateModal = () => {
   const dispatch = useAppDispatch();
-  const isOpen = useAppSelector((s) => s.graphicsBuilder.isCreateGraphicModalOpen);
-  const isGenerating = useAppSelector((s) => s.graphicsBuilder.isGenerating);
-  const newTitle = useAppSelector((s) => s.graphicsBuilder.createGraphicTitleDraft);
-  const creativeBrief = useAppSelector((s) => s.graphicsBuilder.createGraphicCreativeBriefDraft);
-  const canvasWidthPx = useAppSelector((s) => s.graphicsBuilder.createGraphicCanvasWidthPx);
-  const canvasHeightPx = useAppSelector((s) => s.graphicsBuilder.createGraphicCanvasHeightPx);
-  const selectedPresetId = useAppSelector((s) => s.graphicsBuilder.createGraphicSelectedPresetId);
+  const graphicsBuilder = useAppSelector((s) => s.graphicsBuilder);
+  const {
+    isCreateGraphicModalOpen: isOpen,
+    isGenerating,
+    createGraphicTitleDraft: newTitle,
+    createGraphicCreativeBriefDraft: creativeBrief,
+    createGraphicCanvasWidthPx: canvasWidthPx,
+    createGraphicCanvasHeightPx: canvasHeightPx,
+    createGraphicSelectedPresetId: selectedPresetId,
+  } = graphicsBuilder;
   const [formError, setFormError] = useState<string | null>(null);
 
   const presetsByPlatform = useMemo(() => {

@@ -7,6 +7,7 @@ type InvestorBuilderState = {
   isSaving: boolean;
   isAddInvestorModalOpen: boolean;
   lastOpenedInvestorId: string | null;
+  lastCreatedInvestorId: string | null;
   detailLoadStatus: InvestorDetailLoadStatus;
 };
 
@@ -15,6 +16,7 @@ const initialState: InvestorBuilderState = {
   isSaving: false,
   isAddInvestorModalOpen: false,
   lastOpenedInvestorId: null,
+  lastCreatedInvestorId: null,
   detailLoadStatus: 'idle',
 };
 
@@ -36,6 +38,9 @@ export const investorBuilderSlice = createSlice({
       if (!action.payload) {
         state.detailLoadStatus = 'idle';
       }
+    },
+    setLastCreatedInvestorId: (state, action: PayloadAction<string | null>) => {
+      state.lastCreatedInvestorId = action.payload;
     },
     setDetailLoadStatus: (state, action: PayloadAction<InvestorDetailLoadStatus>) => {
       state.detailLoadStatus = action.payload;

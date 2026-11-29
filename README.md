@@ -7,28 +7,28 @@ Open-source pair with [my-fundraise-express-server](https://github.com/Luckee-Co
 ## TL;DR
 
 ```bash
-# Terminal 1 — Express (port 3009)
+# Terminal 1 — Express (port 3019)
 git clone https://github.com/Luckee-Core/my-fundraise-express-server.git
 cd my-fundraise-express-server && npm install
 cp .env.example .env   # SUPABASE_* + ANTHROPIC_*
 # Apply docs/sql/001 → 011 in Supabase (see express README)
 npm run dev
 
-# Terminal 2 — Web (port 3000)
+# Terminal 2 — Web (port 3018)
 git clone https://github.com/Luckee-Core/my-fundraise-web.git
 cd my-fundraise-web && npm install
 cp .env.example .env.local
-# NEXT_PUBLIC_SERVER_URL=http://localhost:3009
+# NEXT_PUBLIC_SERVER_URL=http://localhost:3019
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) for the landing page; **`/investors`** for the CRM.
+Open [http://localhost:3018](http://localhost:3018) for the landing page; **`/investors`** for the CRM.
 
 ## Environment
 
 | Variable | Purpose |
 |----------|---------|
-| `NEXT_PUBLIC_SERVER_URL` | Express API base URL (primary — default dev `http://localhost:3009`) |
+| `NEXT_PUBLIC_SERVER_URL` | Express API base URL (primary — default dev `http://localhost:3019`) |
 | `NEXT_PUBLIC_API_URL` | Legacy fallback for Express URL in production if `SERVER_URL` unset |
 | `NEXT_PUBLIC_DEV_USER_ID` | Dev user id for AI extract / pitch deck slide studio |
 
@@ -38,9 +38,12 @@ Open [http://localhost:3000](http://localhost:3000) for the landing page; **`/in
 
 | Path | Feature |
 |------|---------|
-| `/` | Marketing landing |
+| `/` | Marketing landing (Luckee app template, ADR 024) |
+| `/learn` | System overview — architecture, trust, setup (ADR 025) |
 | `/investors` | Investor list |
 | `/investor-detail-page` | Investor detail (static route; id in Redux `currentInvestor`) |
+| `/investor-discovery` | Investor discovery runs (Google via Apify → crawl → AI extract → fit score) |
+| `/investor-discovery-run-detail-page` | Run progress + candidates (static route; run in Redux `currentInvestorDiscoveryRun`) |
 | `/graphics` | Graphics list |
 | `/graphics-studio` | TSX editor + live preview |
 | `/pitch-decks` | Pitch deck list |

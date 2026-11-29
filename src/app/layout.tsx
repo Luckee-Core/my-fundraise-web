@@ -20,7 +20,15 @@ export const metadata: Metadata = {
     template: '%s · My Fundraise',
   },
   description:
-    'Open-source fundraise CRM — investors, graphics studio, pitch deck coach on Next.js + Express + Supabase.',
+    'Open-source fundraise CRM — investor pipeline, graphics studio, and pitch deck coach. Next.js + Express + your Postgres.',
+  openGraph: {
+    siteName: 'My Fundraise',
+    type: 'website',
+  },
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/apple-icon.svg', type: 'image/svg+xml' }],
+  },
 };
 
 export default function RootLayout({

@@ -35,8 +35,8 @@ export const GraphicsListNewGraphicButton = () => {
 export const GraphicsListHeader = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
-  const listLoadStatus = useAppSelector((s) => s.graphicsBuilder.listLoadStatus);
-  const listError = useAppSelector((s) => s.graphicsBuilder.listError);
+  const graphicsBuilder = useAppSelector((s) => s.graphicsBuilder);
+  const { listLoadStatus, listError } = graphicsBuilder;
   const graphicsById = useAppSelector((s) => s.graphics);
 
   const hasPendingGeneration = Object.values(graphicsById).some((graphic) => {

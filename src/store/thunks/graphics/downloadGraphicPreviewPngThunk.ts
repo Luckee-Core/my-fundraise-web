@@ -5,7 +5,7 @@ import {
   IMAGE_STUDIO_PREVIEW_IFRAME_ELEMENT_ID,
   IMAGE_STUDIO_PREVIEW_ROOT_ELEMENT_ID,
   normalizeStudioPreviewCloneForPngCapture,
-} from '@/utils/image-creation-studio';
+} from '@/packages/graphics-studio/utils';
 
 /**
  * Captures the studio preview iframe as PNG.

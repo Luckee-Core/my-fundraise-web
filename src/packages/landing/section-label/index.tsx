@@ -4,11 +4,11 @@ type LandingSectionLabelProps = {
 };
 
 /**
- * Section kicker with number and label.
+ * Numbered section label for landing sections.
  */
 export const LandingSectionLabel = ({ number, label }: LandingSectionLabelProps) => {
   return (
-    <p className={styles.label}>
+    <p className={styles.root}>
       <span className={styles.number}>{number}</span>
       <span>{label}</span>
     </p>
@@ -16,6 +16,6 @@ export const LandingSectionLabel = ({ number, label }: LandingSectionLabelProps)
 };
 
 const styles = {
-  label: `section-label flex items-center gap-3`,
-  number: `text-primary font-semibold`,
-};
+  root: `section-label flex items-center gap-2`,
+  number: `text-primary`,
+} as const;

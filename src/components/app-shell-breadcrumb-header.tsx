@@ -14,7 +14,8 @@ import { AppShellBreadcrumbBar } from "./app-shell-breadcrumb-bar";
 export const AppShellBreadcrumbHeader = () => {
   const pathname = usePathname();
   const dispatch = useAppDispatch();
-  const reduxItems = useAppSelector((s) => s.breadcrumbBuilder.items);
+  const breadcrumbBuilder = useAppSelector((s) => s.breadcrumbBuilder);
+  const { items: reduxItems } = breadcrumbBuilder;
 
   useLayoutEffect(() => {
     dispatch(BreadcrumbBuilderActions.reset());

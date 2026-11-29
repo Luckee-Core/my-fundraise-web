@@ -7,3 +7,4 @@ export { default as pitchDeckBuilder } from "./pitchDeckBuilder";
 export { PitchDeckBuilderActions } from "./pitchDeckBuilder";
 export { default as businessContextBuilder } from "./businessContextBuilder";
 export { BusinessContextBuilderActions } from "./businessContextBuilder";
+export { InvestorDiscoveryBuilderActions } from "./investorDiscoveryBuilder";

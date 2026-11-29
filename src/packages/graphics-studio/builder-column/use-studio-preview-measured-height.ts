@@ -9,7 +9,7 @@ import {
   IMAGE_STUDIO_PREVIEW_IFRAME_ELEMENT_ID,
   isStudioPreviewMeasuredHeightCredible,
   measureStudioPreviewIframeContentHeightPx,
-} from "@/utils/image-creation-studio";
+} from "@/packages/graphics-studio/utils";
 
 type UseStudioPreviewMeasuredHeightInput = {
   /** Reset measured height when the open graphic changes. */

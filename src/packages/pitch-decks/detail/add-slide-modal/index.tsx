@@ -5,14 +5,12 @@ import { useAppDispatch, useAppSelector } from '@/store';
 import { PitchDeckBuilderActions } from '@/store/builders';
 import type { PitchDeckSlideTemplateKey } from '@/model/pitch-deck';
 import { PITCH_DECK_SLIDE_TEMPLATE_CATALOG } from '@/packages/pitch-decks/templates';
-import {
-  addPitchDeckSlideThunk,
-  selectPitchDeckSlideThunk,
-} from '@/store/thunks/pitch-deck-slides';
+import { addPitchDeckSlideThunk } from '@/store/thunks/pitch-deck-slides';
 
 export const AddPitchDeckSlideModal = () => {
   const dispatch = useAppDispatch();
-  const isOpen = useAppSelector((s) => s.pitchDeckBuilder.isAddSlideModalOpen);
+  const pitchDeckBuilder = useAppSelector((s) => s.pitchDeckBuilder);
+  const { isAddSlideModalOpen: isOpen } = pitchDeckBuilder;
   const [selectedTemplate, setSelectedTemplate] = useState<PitchDeckSlideTemplateKey | 'blank'>('cover');
   const [isAdding, setIsAdding] = useState(false);
 
@@ -24,14 +22,13 @@ export const AddPitchDeckSlideModal = () => {
 
   const handleAdd = async () => {
     setIsAdding(true);
-    const slideId = await dispatch(
+    const status = await dispatch(
       addPitchDeckSlideThunk({
         templateKey: selectedTemplate === 'blank' ? null : selectedTemplate,
       })
     );
     setIsAdding(false);
-    if (slideId) {
-      void dispatch(selectPitchDeckSlideThunk(slideId));
+    if (status === 200) {
       handleClose();
     }
   };

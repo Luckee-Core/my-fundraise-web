@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect } from 'react';
 import { useAppDispatch } from '@/store';
 import { getAllInvestorsThunk } from '@/store/thunks/investors';
 import { INVESTORS_PATH } from '@/config/routes';
@@ -12,7 +12,6 @@ import { AddInvestorModal } from './add-investor-modal';
 
 export const InvestorsPage = () => {
   const dispatch = useAppDispatch();
-  const [searchTerm, setSearchTerm] = useState('');
 
   useRegisterBreadcrumbTrail(
     () => [{ label: 'Investors', href: INVESTORS_PATH }],
@@ -23,13 +22,11 @@ export const InvestorsPage = () => {
     void dispatch(getAllInvestorsThunk());
   }, [dispatch]);
 
-  const memoSearch = useMemo(() => searchTerm, [searchTerm]);
-
   return (
     <div className={styles.page}>
       <InvestorsHeader />
-      <InvestorsFilters searchTerm={memoSearch} onSearchTermChange={setSearchTerm} />
-      <InvestorsTable searchTerm={memoSearch} />
+      <InvestorsFilters />
+      <InvestorsTable />
       <AddInvestorModal />
     </div>
   );

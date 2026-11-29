@@ -35,7 +35,7 @@ export const ApiDocsPage = () => {
         {status === 'loading' ? <p className={styles.muted}>Loading API reference…</p> : null}
         {status === 'error' ? (
           <p className={styles.error}>
-            Could not load API catalog. Start Express on port 3009 and set
+            Could not load API catalog. Start Express on port 3019 and set
             NEXT_PUBLIC_SERVER_URL in .env.local.
           </p>
         ) : null}

@@ -8,11 +8,10 @@ import { GraphicsStudioBuilderColumnActions } from './actions';
 
 export const GraphicsStudioBuilderColumn = () => {
   const dispatch = useAppDispatch();
-  const tsxDraft = useAppSelector((s) => s.currentStudioEditor.tsxDraft);
-  const tsxBaselineForPreview = useAppSelector((s) => s.currentStudioEditor.tsxBaselineForPreview);
-  const graphicId = useAppSelector((s) => s.currentGraphic.id);
-  const canvasWidthPx = useAppSelector((s) => s.currentGraphic.canvasWidthPx);
-  const canvasHeightPx = useAppSelector((s) => s.currentGraphic.canvasHeightPx);
+  const currentStudioEditor = useAppSelector((s) => s.currentStudioEditor);
+  const currentGraphic = useAppSelector((s) => s.currentGraphic);
+  const { tsxDraft, tsxBaselineForPreview } = currentStudioEditor;
+  const { id: graphicId, canvasWidthPx, canvasHeightPx } = currentGraphic;
 
   useEffect(() => {
     dispatch(CurrentStudioEditorActions.alignTsxBaselineToCurrentDraft());

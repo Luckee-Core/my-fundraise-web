@@ -1,7 +1,7 @@
 {
   "name": "my-fundraise-web",
   "version": "0.1.0",
-  "description": "Open-source fundraise CRM — investors, graphics studio, pitch deck coach",
+  "description": "Open-source fundraise CRM \u2014 investors, graphics studio, pitch deck coach",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -12,9 +12,9 @@
   },
   "homepage": "https://github.com/Luckee-Core/my-fundraise-web#readme",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3018",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 3018",
     "lint": "eslint ."
   },
   "dependencies": {
@@ -30,6 +30,9 @@
     "react-redux": "^9.3.0",
     "sonner": "^2.0.7",
     "uuid": "^14.0.1"
+  },
+  "engines": {
+    "node": "22.x"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.0",
